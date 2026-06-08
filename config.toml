@@ -1,0 +1,16 @@
+project_id = "kokjlbvtvzqdqexvyjwx"
+
+[functions.seed-admin]
+verify_jwt = false
+
+[functions.admin-users]
+verify_jwt = false
+
+[functions.discord-notify]
+verify_jwt = false
+
+[functions.submit-attempt]
+verify_jwt = false
+
+[functions.verify-delete-password]
+verify_jwt = false

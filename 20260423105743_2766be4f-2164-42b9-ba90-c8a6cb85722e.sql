@@ -1,0 +1,1 @@
+UPDATE public.profiles SET discord_id = '752818613924266055' WHERE username = 'admin';

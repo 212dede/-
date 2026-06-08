@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@600;700;800;900&family=Rakkas&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   منصة الهلال الأحمر السعودي — نظام تصميم عسكري
+   كل الألوان HSL. ممنوع كتابة ألوان مباشرة في المكونات.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Black & Red theme */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Red — primary */
+    --primary: 0 75% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 85% 60%;
+
+    /* Dark red secondary */
+    --secondary: 0 40% 18%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 70% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 50% 38%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 35 85% 50%;
+    --warning-foreground: 0 0% 8%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 0 75% 48%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-brass: linear-gradient(135deg, hsl(0 80% 52%), hsl(0 70% 32%));
+    --gradient-brass-soft: linear-gradient(180deg, hsl(0 70% 50% / 0.15), hsl(0 70% 30% / 0.05));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 9%), hsl(0 0% 5%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(0 70% 22% / 0.4), transparent 60%),
+                    linear-gradient(180deg, hsl(0 0% 7%), hsl(0 0% 4%));
+
+    /* Shadows */
+    --shadow-brass: 0 10px 40px -12px hsl(0 75% 48% / 0.45);
+    --shadow-deep: 0 20px 50px -20px hsl(0 0% 0% / 0.6);
+    --shadow-inset: inset 0 1px 0 0 hsl(0 80% 60% / 0.15);
+
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 0 75% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 0 75% 48%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 75% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 40% 18%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 70% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 0 75% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  /* Custom military cursor for the entire site (gold sword/star) */
+  html, body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23F2C75A'/><stop offset='1' stop-color='%238A5A1F'/></linearGradient></defs><polygon points='14,2 17,11 26,14 17,17 14,26 11,17 2,14 11,11' fill='url(%23g)' stroke='%232a1d08' stroke-width='1'/><circle cx='14' cy='14' r='2.2' fill='%23fff5d6'/></svg>") 14 14, auto;
+  }
+  a, button, [role='button'], label, input[type='checkbox'], input[type='radio'], select, summary, .cursor-pointer {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFD978'/><stop offset='1' stop-color='%23B07823'/></linearGradient></defs><polygon points='15,2 18,12 28,15 18,18 15,28 12,18 2,15 12,12' fill='url(%23g)' stroke='%23120c03' stroke-width='1.2'/><circle cx='15' cy='15' r='2.6' fill='%23fff8de'/></svg>") 15 15, pointer !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(0 70% 30% / 0.18), transparent),
+      linear-gradient(180deg, hsl(var(--background)), hsl(0 0% 3%));
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight;
+    font-weight: 800;
+  }
+}
+
+@layer components {
+  .military-stripe {
+    background-image: repeating-linear-gradient(
+      45deg,
+      hsl(var(--primary) / 0.08) 0,
+      hsl(var(--primary) / 0.08) 6px,
+      transparent 6px,
+      transparent 14px
+    );
+  }
+
+  .brass-text {
+    background: var(--gradient-brass);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .panel {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: var(--shadow-deep), var(--shadow-inset);
+  }
+
+  .panel-header {
+    @apply px-5 py-3 border-b border-border flex items-center gap-3 bg-gradient-to-l from-transparent to-primary/5;
+  }
+
+  .stat-card {
+    @apply panel p-5 flex flex-col gap-2;
+  }
+}
